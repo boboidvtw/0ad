@@ -2,8 +2,10 @@
 """Purpose: M7.4 guards against a player package that cannot load or leaks validation maps. Created: 2026-11-24.
 SPDX-License-Identifier: GPL-2.0-or-later
 """
+from datetime import datetime, timezone
 import importlib.util
 import json
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -52,6 +54,20 @@ class BuildTests(unittest.TestCase):
             self.assertIn("simulation/ai/epoch_petra/_epochbot.js", names)
             maps = [n for n in names if n.startswith("maps/")]
             self.assertFalse([n for n in maps if "/epoch_t" in n or "validation" in n or "/T" in n], maps)
+
+    def test_entry_time_follows_the_last_mod_commit(self):
+        # R28 keys its XMB cache on file mtime+size: one fixed time for every release would let an
+        # upgraded player keep a stale cache for an XML file whose size did not change.
+        iso = subprocess.run(["git", "log", "-1", "--format=%cI", "--", package.MOD_DIR], cwd=package.REPO,
+                             check=True, capture_output=True, text=True).stdout.strip()
+        committed = datetime.fromisoformat(iso).astimezone(timezone.utc)
+        expected = (committed.year, committed.month, committed.day,
+                    committed.hour, committed.minute, committed.second - committed.second % 2)
+        with tempfile.TemporaryDirectory() as out:
+            archive, _, _ = package.build(package.REPO, Path(out))
+            with zipfile.ZipFile(archive) as zf:
+                times = {info.date_time for info in zf.infolist()}
+        self.assertEqual(times, {expected})
 
 
 if __name__ == "__main__":

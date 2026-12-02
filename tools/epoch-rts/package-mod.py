@@ -6,6 +6,7 @@ Only player-facing maps are packaged; T04-T12 validation and probe maps stay in 
 Files come from `git ls-files`, so untracked local experiments never ship.
 """
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -16,7 +17,19 @@ import zipfile
 REPO = Path(__file__).resolve().parents[2]
 MOD_DIR = "binaries/data/mods/epoch_rts"
 PLAYER_MAPS = ("epoch_frontier", "epoch_frontier_duel")
-FIXED_TIME = (2026, 1, 1, 0, 0, 0)  # zip entries need a fixed time for identical bytes
+
+
+def entry_time(repo):
+    """Zip time for every entry: the last commit that touched the mod (UTC, even seconds).
+
+    Fixed per release, so rebuilding a tag gives identical bytes; different per release, because
+    R28 keys its XMB cache on file mtime+size and one constant time would let an upgraded player
+    keep a stale cache for an XML file whose size did not change (2026-12-02).
+    """
+    stamp = subprocess.run(["git", "log", "-1", "--format=%ct", "--", MOD_DIR], cwd=repo, check=True,
+                           capture_output=True, text=True).stdout.strip()
+    when = datetime.fromtimestamp(int(stamp), timezone.utc)
+    return (when.year, when.month, when.day, when.hour, when.minute, when.second - when.second % 2)
 
 
 def tracked_files(repo):
@@ -45,9 +58,10 @@ def build(repo, output_dir):
     version = json.loads((mod_root / "mod.json").read_text(encoding="utf-8"))["version"]
     output_dir.mkdir(parents=True, exist_ok=True)
     archive = output_dir / f"epoch_rts-{version}.pyromod"
+    when = entry_time(repo)
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
         for rel in sorted(selected):
-            info = zipfile.ZipInfo(rel, FIXED_TIME)
+            info = zipfile.ZipInfo(rel, when)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             zf.writestr(info, (mod_root / rel).read_bytes())
