@@ -1,7 +1,7 @@
 <!-- Purpose: 專案現況與下一步的唯一入口（≤80 行）；Created: 2026-11-15. -->
 # STATUS
 
-更新：2026-11-27（R2：Release v0.5.0）
+更新：2026-12-02（R2 補驗 v0.4.0→v0.5.0 升級安裝）
 
 ## 現況
 
@@ -30,7 +30,7 @@
 | A2 | 十六時代＋開局／結束時代（本人 2026-11-25 選方案 A） | DONE（2026-11-25）：世紀爭霸 15 時代＋鐵器＝16 個，史前→太空；帝國以後只給數值加成。對戰設定新增「開局時代」「結束時代」（預設青銅→太空，既有地圖開局不變）。全部時代由 `globalscripts/EpochAges.js` 一份表驅動。規格 [age-ladder.md](age-ladder.md)。ages 185 項、ages-early 48 項、t04 183、t05 77、duel，seed 42／7 全過；AI 結果見 commit 訊息。2026-11-27 本人實機點選：對戰設定的 Start Age／End Age 下拉選單正常，史前開局、結束時代文藝復興可開局遊玩，log 無 mod 錯誤（僅本機預設輸出為 HDMI 電視時的 OpenAL 音效錯誤，與 mod 無關）。未做：舊單位淘汰 |
 | A3 | 平衡：對局回到 20 分內（本人 2026-11-25 指示） | DONE（2026-11-25）：根因是 Petra 把鐵器以後的時代研究排在攻擊部隊前面（優先度 700 對 90），第一波部隊湊不滿。`epoch_petra` 改為：升級門檻看時代在階梯上的位置、鐵器以後的時代優先度 50（排在軍隊後面）。duel-ai 5 個 seed（1／7／13／42／99）AI 勝 982／1153／1109／1099／1020 秒，全部 < 1200 秒（原 seed 42／7：1260／1227）；時代數值不變。試過降價黑暗～文藝復興（seed 7 反而 1252 秒）、進攻中暫停升級（沒觸發），都沒採用。細節見 [age-ladder.md](age-ladder.md) 的 AI 一節。未做：真人對局時長、AI 對 AI |
 | A4 | AI 進攻編入騎兵與攻城武器（本人 2026-11-25 指示） | DONE（2026-11-25）：`epoch_petra` 在攻擊計畫裡加入騎兵類別（Cavalry+Swordsman，最多 6 名，不拖住出發），保留 Petra 自己加的攻城類別，並讓 Petra 會主動蓋攻城工坊（arsenal 對應到 siege_workshop）。duel-ai 5 個 seed AI 勝 961／1021／1100／1106／1126 秒，仍在 20 分內；但第一波通常在騎兵、攻城武器出來前就打贏，只有 seed 7 第一波帶了 4 名騎兵。AI 對 AI 長局的後續波次有騎兵＋攻城武器實際出發（6 名騎兵＋1 台攻城武器）。細節見 [age-ladder.md](age-ladder.md) 的 AI 一節。未做：真人對局觀察、騎兵與攻城武器的平衡 |
-| R2 | GitHub Release v0.5.0（16 時代試玩版） | DONE（2026-11-27）：[Release v0.5.0](https://github.com/boboidvtw/0ad/releases/tag/v0.5.0)（tag `v0.5.0` → `891210a`），附 `epoch_rts-0.5.0.pyromod`（92 檔、112,334 bytes）與 `.sha256`；GitHub 資產 digest 與本機建置相同（`9532e719…2df4666`），重新下載後 `shasum -c` 通過，tag 上重建雜湊相同。發布前回歸：t04 183、t05 77、ages 185、ages-early 48、duel（seed 42／7）全過，duel-ai seed 42／7 AI 勝 1106／1126 秒、無錯誤。說明見 [release-notes-v0.5.0.md](release-notes-v0.5.0.md)。未驗證：從 v0.4.0 升級安裝（INSTALL.md 先請試玩者刪舊資料夾） |
+| R2 | GitHub Release v0.5.0（16 時代試玩版） | DONE（2026-11-27）：[Release v0.5.0](https://github.com/boboidvtw/0ad/releases/tag/v0.5.0)（tag `v0.5.0` → `891210a`），附 `epoch_rts-0.5.0.pyromod`（92 檔、112,334 bytes）與 `.sha256`；GitHub 資產 digest 與本機建置相同（`9532e719…2df4666`），重新下載後 `shasum -c` 通過，tag 上重建雜湊相同。發布前回歸：t04 183、t05 77、ages 185、ages-early 48、duel（seed 42／7）全過，duel-ai seed 42／7 AI 勝 1106／1126 秒、無錯誤。說明見 [release-notes-v0.5.0.md](release-notes-v0.5.0.md)。2026-12-02 補驗從 v0.4.0 升級：`upgrade-install-macos.py` 在隔離家目錄（`CFFIXED_USER_HOME`）先裝 v0.4.0 並開局，不刪舊資料直接裝 v0.5.0，安裝後 zip 雜湊與 v0.5.0 相同、`mod.json` 為 0.5.0、資料夾只剩這兩個檔；從安裝後的 zip 跑 duel-ai seed 42，AI 1105.8 秒勝、0 錯誤 0 警告（與發布前 1106 秒一致，確認沒讀到 v0.4.0 的快取）。INSTALL.md 改為不必先刪舊資料夾 |
 
 ## 已知限制（摘要）
 

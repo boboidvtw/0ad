@@ -20,7 +20,7 @@ SHA-256：`9532e71977289e4ae70162aa7395d13d293f59b4c436216ed3e051dec2df4666`
 
 完整步驟見 [INSTALL.md](https://github.com/boboidvtw/0ad/blob/v0.5.0/docs/empire-rts/INSTALL.md)。重點：
 
-1. 先裝好 0 A.D. R28，再雙擊 `.pyromod` 安裝。已經裝過 v0.4.0 的話，先刪掉舊的 `epoch_rts` 資料夾（見 INSTALL.md）。
+1. 先裝好 0 A.D. R28，再雙擊 `.pyromod` 安裝。已經裝過 v0.4.0 的話直接雙擊新版即可覆蓋，不必先刪舊資料夾。
 2. **Settings → Mod Selection** 啟用 `Epoch RTS — Frontier Prototype`，按 Save and Restart。
 3. 開局選地圖 **Epoch RTS - Frontier Duel**，玩家 2 的 AI **一定要改成 Epoch Petra (experimental)**。
 4. 選用：在對戰設定的「玩家」分頁，用「開局時代」「結束時代」選時代範圍。

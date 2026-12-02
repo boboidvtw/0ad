@@ -22,9 +22,10 @@
    shasum -a 256 ~/Downloads/epoch_rts-0.5.0.pyromod
    ```
 
-3. **安裝 Mod**：裝過 v0.4.0 的話，先刪掉舊資料夾 `~/Library/Application Support/0ad/mods/epoch_rts/`（或把它移到別處）。再直接雙擊 `epoch_rts-0.5.0.pyromod`，系統會用 0 A.D. 打開並自動安裝。遊戲會停在主選單，Mod 還**沒有啟用**。
+3. **安裝 Mod**：直接雙擊 `epoch_rts-0.5.0.pyromod`，系統會用 0 A.D. 打開並自動安裝。遊戲會停在主選單，Mod 還**沒有啟用**。
    - 雙擊沒反應時，可以把檔案拖到 0 A.D. 的圖示上。
    - 安裝位置：`~/Library/Application Support/0ad/mods/epoch_rts/`。
+   - 裝過 v0.4.0 的話不必先刪：新版會覆蓋舊版的 `epoch_rts.zip` 與 `mod.json`（2026-12-02 驗證過）。
 4. **啟用 Mod**：主選單 → **Settings（設定）** → **Mod Selection（Mod 選擇）**。
    - 在上方「Available Mods」清單**雙擊** `Epoch RTS — Frontier Prototype`，它會移到下方「Enabled Mods」。
    - 按 **Save and Restart（儲存並重新啟動）**。以後開遊戲都會自動帶著這個 Mod。
