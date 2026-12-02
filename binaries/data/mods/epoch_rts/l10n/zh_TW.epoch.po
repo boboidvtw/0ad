@@ -114,23 +114,56 @@ msgstr "投石兵：遠程戰鬥單位，不能採集或建造。"
 msgid "Iron Swordsman: Combat unit. Cannot gather or build."
 msgstr "鐵刃步兵：鐵器時代步兵，不能採集或建造。"
 
-msgid "Goal: destroy every enemy unit and building. The AI attacks after it reaches Iron Age."
-msgstr "目標：消滅敵方所有單位與建築。敵方 AI 進入鐵器時代後才會進攻。"
+msgid "Goal: destroy every enemy unit and building."
+msgstr "目標：消滅敵方所有單位與建築。"
 
-msgid "1. Select Pioneers and right-click trees, berries, stone or metal to gather."
-msgstr "1. 選取拓荒工人，右鍵點樹木、莓果叢、石礦或金屬礦開始採集。"
+msgid "The AI can attack from the start: build defenses early."
+msgstr "敵方 AI 開局就會進攻，請及早布防。"
 
-msgid "2. Population starts at 20. Each House adds 10 (50 wood). Keep building Houses."
-msgstr "2. 人口上限一開始是 20，每棟房屋 +10（木材 50）。記得持續蓋房屋。"
+msgid "The AI attacks once it reaches the End Age."
+msgstr "敵方 AI 進入結束時代後才會進攻。"
 
-msgid "3. Build a Barracks (150 wood, 50 stone) to train Spearmen and Slingers."
-msgstr "3. 蓋兵營（木材 150、石材 50）訓練長矛兵與投石兵。"
+msgid "The AI attacks after it reaches Iron Age."
+msgstr "敵方 AI 進入鐵器時代後才會進攻。"
 
-msgid "4. With a completed Barracks, research Iron Age at the Civic Center (400 food, 200 wood, 100 metal)."
-msgstr "4. 兵營完工後，在市中心研究鐵器時代（食物 400、木材 200、金屬 100）。"
+msgid "Select Pioneers and right-click trees, berries, stone or metal to gather."
+msgstr "選取拓荒工人，右鍵點樹木、莓果叢、石礦或金屬礦開始採集。"
 
-msgid "5. Iron Age unlocks Iron Swordsmen and the Forge. Research Forged Weapons at the Forge."
-msgstr "5. 鐵器時代解鎖鐵刃步兵與鍛造所，可在鍛造所研究鍛造兵器。"
+msgid "Population starts at 20. Each House adds 10 (50 wood). Keep building Houses."
+msgstr "人口上限一開始是 20，每棟房屋 +10（木材 50）。記得持續蓋房屋。"
+
+msgid "Build a Barracks (150 wood, 50 stone) to train soldiers."
+msgstr "蓋兵營（木材 150、石材 50）訓練士兵。"
+
+msgid "No more ages: the start age is also the End Age."
+msgstr "開局時代就是結束時代，這局不能再升級時代。"
+
+msgid "Research the next age at the Civic Center. Each age costs more than the last."
+msgstr "在市中心研究下一個時代，每個時代都比前一個貴："
+
+msgid "Stone Age: needs a completed Storehouse; unlocks the Barracks and Slingers."
+msgstr "石器時代：需要完工的倉庫；解鎖兵營與投石兵。"
+
+msgid "Copper Age: needs a completed Barracks; unlocks Spearmen."
+msgstr "銅器時代：需要完工的兵營；解鎖長矛兵。"
+
+msgid "Bronze Age: needs a completed Field."
+msgstr "青銅時代：需要完工的農田。"
+
+msgid "Iron Age: needs a completed Barracks; unlocks Iron Swordsmen and the Forge (research Forged Weapons there)."
+msgstr "鐵器時代：需要完工的兵營；解鎖鐵刃步兵與鍛造所（可在鍛造所研究鍛造兵器）。"
+
+msgid "Dark Age: needs a completed Forge; unlocks the Stable and Cavalry."
+msgstr "黑暗時代：需要完工的鍛造所；解鎖馬廄與騎兵。"
+
+msgid "Middle Ages: needs a completed Stable; unlocks the Siege Workshop, Battering Rams and Knights."
+msgstr "中世紀：需要完工的馬廄；解鎖攻城工坊、攻城槌與騎士。"
+
+msgid "Renaissance: needs a completed Siege Workshop; unlocks Bombards."
+msgstr "文藝復興：需要完工的攻城工坊；解鎖射石砲。"
+
+msgid "Imperial Age to Space Age need only resources; each gives a stat bonus."
+msgstr "帝國時代到太空時代只需要資源，每個時代給一項數值加成。"
 
 msgid "Press Ctrl+P to hide or show this guide."
 msgstr "按 Ctrl+P 隱藏或顯示這份說明。"
@@ -239,9 +272,6 @@ msgstr "攻城槌：攻城單位，只能攻擊建築。"
 
 msgid "Bombard: Long-range siege unit. Must unpack before firing."
 msgstr "射石砲：遠程攻城單位，開火前要先展開。"
-
-msgid "6. Keep advancing at the Civic Center: Dark Age needs a Forge, Middle Ages a Stable, Renaissance a Siege Workshop. Each age costs more."
-msgstr "6. 繼續在市中心升級時代：黑暗時代需要鍛造所，中世紀需要馬廄，文藝復興需要攻城工坊，每個時代都比前一個貴。"
 
 msgid "Prehistoric Age"
 msgstr "史前時代"
